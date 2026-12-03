@@ -38,6 +38,6 @@ export const profileData: Profile = {
   heroDescription:
     "I design and build frontend experiences, backend services, and data-intensive applications. My work spans system design, enterprise architecture, database engineering, and production troubleshooting.",
   summary:
-    "Software Engineer with 4.5 years of experience designing, building, and supporting production systems across financial services and enterprise applications. Experienced in backend architecture, system design, API development, and end-to-end ownership of software solutions from technical design through deployment and production support. Strong focus on building reliable, maintainable, and scalable systems, ensuring data integrity, troubleshooting complex issues, and making pragmatic engineering trade-offs.",
+    "Software Engineer with about 5 years of experience designing, developing, deploying, and maintaining software solutions across financial services and enterprise applications. Possess a broad engineering skill set spanning application development, backend systems, API design, databases, system architecture, and cloud technologies. Experienced in taking ownership of the entire software development lifecycle, from understanding business requirements and translating them into technical solutions to implementation, deployment, and production support.",
   resumeUrl: ".resume/Vishal_Singh.pdf",
 };
