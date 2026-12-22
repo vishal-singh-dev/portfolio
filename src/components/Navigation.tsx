@@ -14,7 +14,7 @@ const navSections = (
     { id: 'approach', title: 'Approach' },
     { id: 'applied-ai', title: 'Applied AI' },
     { id: 'projects', title: 'Engineering Lab' },
-    { id: 'contact', title: 'Finish Line' },
+    { id: 'contact', title: 'Contact' },
   ] as const
 )
   // hide links for sections turned off in src/config/sections.ts

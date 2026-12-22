@@ -14,7 +14,7 @@ export const ContactFinish: React.FC = () => {
       }}
     >
       <div className="section-label">
-        {getSectionNumber('contact')} / Contact & Finish Line
+        {getSectionNumber('contact')} / Contact
       </div>
 
       <h2
