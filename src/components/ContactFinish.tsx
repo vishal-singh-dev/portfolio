@@ -1,13 +1,8 @@
 import React from 'react';
 import { profileData } from '../data/profile';
-import { Mail, Linkedin, FileText, Flag, Sparkles } from 'lucide-react';
+import { Mail, Linkedin, FileText, Flag } from 'lucide-react';
 
-interface ContactFinishProps {
-  onUnlockGame: () => void;
-  gameUnlocked: boolean;
-}
-
-export const ContactFinish: React.FC<ContactFinishProps> = ({ onUnlockGame, gameUnlocked }) => {
+export const ContactFinish: React.FC = () => {
   return (
     <section
       id="contact"
@@ -188,38 +183,8 @@ export const ContactFinish: React.FC<ContactFinishProps> = ({ onUnlockGame, game
             maxWidth: '540px',
           }}
         >
-          The car has completed the entire professional track from early systems to enterprise scale.
-          A hidden test of navigation awaits below.
+          The journey spans the entire professional track from early systems to enterprise scale.
         </p>
-
-        {!gameUnlocked ? (
-          <button
-            onClick={onUnlockGame}
-            className="btn-primary"
-            style={{
-              marginTop: '8px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.82rem',
-              letterSpacing: '0.04em',
-            }}
-          >
-            <span>REVEAL SURVIVE THE COMMUTE</span>
-            <Sparkles size={14} />
-          </button>
-        ) : (
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.78rem',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-          >
-            <span>↓ FINAL CHALLENGE UNLOCKED BELOW</span>
-          </div>
-        )}
       </div>
     </section>
   );

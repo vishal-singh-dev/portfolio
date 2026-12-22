@@ -24,7 +24,7 @@ export const profileData: Profile = {
   role: "Software Engineer",
   experienceYears: "4.5 Years",
   location: "Mumbai, Maharashtra, India",
-  email: "iamvishal.2811@gmail.com",
+  email: "contact.vishalsingh.dev@gmail.com",
   phone: "+91 8097143306",
   linkedin: "https://www.linkedin.com/in/vishalsingh3306/",
   education: {

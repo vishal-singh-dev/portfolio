@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
 import { Experience } from './components/Experience';
@@ -7,16 +7,8 @@ import { Approach } from './components/Approach';
 import { AppliedAi } from './components/AppliedAi';
 import { Projects } from './components/Projects';
 import { ContactFinish } from './components/ContactFinish';
-import { RoadJourney } from './components/RoadJourney';
 import { profileData } from './data/profile';
 import { ArrowUp } from 'lucide-react';
-
-// Lazy-load the game so the portfolio page loads instantly and independently
-const SurviveTheCommute = lazy(() =>
-  import('./components/game/SurviveTheCommute').then((module) => ({
-    default: module.SurviveTheCommute,
-  }))
-);
 
 const SECTION_IDS = [
   'intro',
@@ -29,37 +21,14 @@ const SECTION_IDS = [
 ];
 
 export const App: React.FC = () => {
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeSection, setActiveSection] = useState<string>('intro');
-  const [activeSectionIndex, setActiveSectionIndex] = useState<number>(0);
-  const [gameUnlocked, setGameUnlocked] = useState<boolean>(false);
 
   // Monitor scroll progress accurately and without hijacking
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      
-      // Calculate progress through the main journey (from top to finish-line)
-      const finishEl = document.getElementById('finish-line');
-      let progress = 0;
-      if (finishEl) {
-        const finishTop = finishEl.getBoundingClientRect().top + window.pageYOffset;
-        progress = Math.min(Math.max(scrollY / (finishTop - 300), 0), 1);
-      } else if (docHeight > 0) {
-        progress = Math.min(Math.max(scrollY / docHeight, 0), 1);
-      }
-      setScrollProgress(progress);
-
-      // Auto-unlock when scrolled directly to finish line
-      if (progress >= 0.98) {
-        setGameUnlocked(true);
-      }
-
       // Determine active section based on vertical viewport positioning
       const viewportMid = window.innerHeight * 0.38;
       let currentSection = 'intro';
-      let currentIndex = 0;
 
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SECTION_IDS[i]);
@@ -67,29 +36,17 @@ export const App: React.FC = () => {
           const rect = el.getBoundingClientRect();
           if (rect.top <= viewportMid) {
             currentSection = SECTION_IDS[i];
-            currentIndex = i;
             break;
           }
         }
       }
 
       setActiveSection(currentSection);
-      setActiveSectionIndex(currentIndex);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial calculation
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleUnlockGame = useCallback(() => {
-    setGameUnlocked(true);
-    setTimeout(() => {
-      const gameEl = document.getElementById('game-section');
-      if (gameEl) {
-        gameEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
   }, []);
 
   const scrollToTop = () => {
@@ -112,41 +69,9 @@ export const App: React.FC = () => {
             <Approach />
             <AppliedAi />
             <Projects />
-            <ContactFinish
-              onUnlockGame={handleUnlockGame}
-              gameUnlocked={gameUnlocked}
-            />
-          </div>
-
-          {/* Sticky 3D Road Journey Rail (Priority 3: Subtle car and checkpoints) */}
-          <div className="rail-column">
-            <RoadJourney
-              scrollProgress={scrollProgress}
-              activeSectionIndex={activeSectionIndex}
-            />
+            <ContactFinish />
           </div>
         </div>
-
-        {/* Priority 4: The Final Hidden Driving Game (Lazy-loaded, revealed only at finish line) */}
-        {gameUnlocked && (
-          <Suspense
-            fallback={
-              <div
-                style={{
-                  padding: '48px 24px',
-                  textAlign: 'center',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.8rem',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                INITIALIZING INDIAN COMMUTE SIMULATION...
-              </div>
-            }
-          >
-            <SurviveTheCommute isUnlocked={gameUnlocked} />
-          </Suspense>
-        )}
       </main>
 
       {/* Understated Editorial Footer */}

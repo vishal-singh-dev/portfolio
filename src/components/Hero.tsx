@@ -1,8 +1,41 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { profileData } from '../data/profile';
+import { SplitText } from './SplitText';
 import { FileText, ArrowDown, Mail, Linkedin, MapPin, GraduationCap } from 'lucide-react';
 
+// The clip is ~5s: framed head-to-thigh, slowly zooming in to head-to-waist.
+// The text starts smaller and grows to its normal size in step with the video.
+const TEXT_START_SCALE = 0.8;
+const CLIP_SECONDS = 5;
+
 export const Hero: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  // Drive the text zoom from the video's own playhead so it stays in sync
+  // (including every loop), instead of running a separate CSS animation.
+  useEffect(() => {
+    const video = videoRef.current;
+    const text = textRef.current;
+    if (!video || !text) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      text.style.transform = 'none';
+      return;
+    }
+
+    let raf = 0;
+    const tick = () => {
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : CLIP_SECONDS;
+      const progress = Math.min(Math.max(video.currentTime / dur, 0), 1);
+      const scale = TEXT_START_SCALE + (1 - TEXT_START_SCALE) * progress;
+      text.style.transform = `scale(${scale})`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -25,36 +58,51 @@ export const Hero: React.FC = () => {
         borderBottom: '1px solid var(--border)',
       }}
     >
-      <div className="section-label">
-        01 / {profileData.heroHeadline}
+      <div className="hero-top">
+        <div ref={textRef} className="hero-text">
+        <div className="section-label">
+          01 / {profileData.heroHeadline}
+        </div>
+
+        {/* Every row reads left -> character -> right, then continues on the next row */}
+        <SplitText
+          as="h1"
+          text={profileData.heroTitle}
+          style={{
+            fontSize: 'clamp(1.9rem, 3.2vw, 2.8rem)',
+            fontWeight: 600,
+            lineHeight: 1.16,
+            letterSpacing: '-0.03em',
+            color: 'var(--text-primary)',
+            marginTop: 'var(--spacing-2)',
+            marginBottom: 'var(--spacing-4)',
+          }}
+        />
+
+        <SplitText
+          as="p"
+          text={profileData.heroDescription}
+          style={{
+            fontSize: 'clamp(1rem, 1.5vw, 1.12rem)',
+            lineHeight: 1.7,
+            color: 'var(--text-secondary)',
+            margin: 0,
+          }}
+        />
+        </div>
+
+        {/* Character sits on top of the section, centered over the gap in the text */}
+        <video
+          ref={videoRef}
+          className="hero-video"
+          src="/coffee.webm"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+        />
       </div>
-
-      <h1
-        style={{
-          fontSize: 'clamp(2.1rem, 4.2vw, 3.4rem)',
-          fontWeight: 600,
-          lineHeight: 1.16,
-          letterSpacing: '-0.03em',
-          color: 'var(--text-primary)',
-          maxWidth: '820px',
-          marginTop: 'var(--spacing-2)',
-          marginBottom: 'var(--spacing-4)',
-        }}
-      >
-        {profileData.heroTitle}
-      </h1>
-
-      <p
-        style={{
-          fontSize: 'clamp(1.05rem, 1.8vw, 1.22rem)',
-          lineHeight: 1.7,
-          color: 'var(--text-secondary)',
-          maxWidth: '740px',
-          marginBottom: 'var(--spacing-6)',
-        }}
-      >
-        {profileData.heroDescription}
-      </p>
 
       {/* Meta Specifications Table / Badges */}
       <div

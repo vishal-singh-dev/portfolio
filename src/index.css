@@ -169,12 +169,56 @@ button:focus-visible, a:focus-visible {
 /* Responsive Grid & Layout Containers */
 .main-layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: 1fr;
   gap: 48px;
   max-width: var(--page-max-width);
   margin: 0 auto;
   padding: 0 24px;
   position: relative;
+}
+
+/* Hero: one text flow that runs left, then continues right, with the
+   character video layered on top in the centre gap. */
+.hero-top {
+  position: relative;
+  min-height: 400px;
+  margin-bottom: var(--spacing-6);
+}
+
+
+/* Scaled from JS in step with the video's zoom (see Hero.tsx) */
+.hero-text {
+  transform-origin: 50% 50%;
+  transform: scale(0.8); /* initial value before the first animation frame */
+  will-change: transform;
+}
+
+.hero-video {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 360px;
+  max-width: 40%;
+  height: auto;
+  z-index: 2;
+  background: transparent;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-top {
+    min-height: 0;
+  }
+
+  .hero-video {
+    position: static;
+    transform: none;
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    margin: 24px auto 0;
+  }
 }
 
 .content-column {
