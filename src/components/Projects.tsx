@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { projectsData, engineeringLabNote } from '../data/projects';
 import { ChevronDown, ChevronUp, Layers, CheckSquare, AlertTriangle, Cpu } from 'lucide-react';
+import { getSectionNumber } from '../config/sections';
 
 export const Projects: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(projectsData[0]?.id || null);
@@ -19,7 +20,7 @@ export const Projects: React.FC = () => {
       }}
     >
       <div className="section-label">
-        06 / Projects & Engineering Lab
+        {getSectionNumber('projects')} / Projects & Engineering Lab
       </div>
 
       <h2

@@ -8,8 +8,10 @@ import { AppliedAi } from './components/AppliedAi';
 import { Projects } from './components/Projects';
 import { ContactFinish } from './components/ContactFinish';
 import { profileData } from './data/profile';
+import { sectionsConfig, isSectionVisible } from './config/sections';
 import { ArrowUp } from 'lucide-react';
 
+// Only sections enabled in src/config/sections.ts are tracked while scrolling
 const SECTION_IDS = [
   'intro',
   'experience',
@@ -18,7 +20,7 @@ const SECTION_IDS = [
   'applied-ai',
   'projects',
   'contact',
-];
+].filter(isSectionVisible);
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('intro');
@@ -28,7 +30,7 @@ export const App: React.FC = () => {
     const handleScroll = () => {
       // Determine active section based on vertical viewport positioning
       const viewportMid = window.innerHeight * 0.38;
-      let currentSection = 'intro';
+      let currentSection = SECTION_IDS[0] ?? '';
 
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SECTION_IDS[i]);
@@ -63,13 +65,13 @@ export const App: React.FC = () => {
         <div className="main-layout">
           {/* Main Reading Area (Priority 1 & 2: Content & Typography) */}
           <div className="content-column">
-            <Hero />
-            <Experience />
-            <Capabilities />
-            <Approach />
-            <AppliedAi />
-            <Projects />
-            <ContactFinish />
+            {sectionsConfig.intro && <Hero />}
+            {sectionsConfig.experience && <Experience />}
+            {sectionsConfig.capabilities && <Capabilities />}
+            {sectionsConfig.approach && <Approach />}
+            {sectionsConfig['applied-ai'] && <AppliedAi />}
+            {sectionsConfig.projects && <Projects />}
+            {sectionsConfig.contact && <ContactFinish />}
           </div>
         </div>
       </main>

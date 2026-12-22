@@ -1,6 +1,7 @@
 import React from 'react';
 import { profileData } from '../data/profile';
-import { Mail, Linkedin, FileText, Flag } from 'lucide-react';
+import { Mail, Linkedin, FileText } from 'lucide-react';
+import { getSectionNumber } from '../config/sections';
 
 export const ContactFinish: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const ContactFinish: React.FC = () => {
       }}
     >
       <div className="section-label">
-        07 / Contact & Finish Line
+        {getSectionNumber('contact')} / Contact & Finish Line
       </div>
 
       <h2
@@ -120,71 +121,6 @@ export const ContactFinish: React.FC = () => {
             {profileData.location}
           </span>
         </div>
-      </div>
-
-      {/* The Finish Line Boundary */}
-      <div
-        id="finish-line"
-        style={{
-          position: 'relative',
-          padding: '32px 24px',
-          backgroundColor: 'var(--surface)',
-          border: '1px solid var(--border)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
-          gap: '14px',
-        }}
-      >
-        {/* Subtle Checkered road finish tape */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '6px',
-            background: 'repeating-linear-gradient(90deg, #d5d5d5, #d5d5d5 10px, #242424 10px, #242424 20px)',
-          }}
-        />
-
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.75rem',
-            color: 'var(--text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-          }}
-        >
-          <Flag size={14} color="var(--text-primary)" />
-          <span>JOURNEY CHECKPOINT 07 · FINISH LINE REACHED</span>
-        </div>
-
-        <h3
-          style={{
-            fontSize: '1.25rem',
-            fontWeight: 600,
-            color: 'var(--text-primary)',
-            letterSpacing: '-0.01em',
-          }}
-        >
-          You have reached the destination of the engineering road.
-        </h3>
-
-        <p
-          style={{
-            fontSize: '0.94rem',
-            color: 'var(--text-secondary)',
-            maxWidth: '540px',
-          }}
-        >
-          The journey spans the entire professional track from early systems to enterprise scale.
-        </p>
       </div>
     </section>
   );

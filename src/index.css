@@ -186,6 +186,25 @@ button:focus-visible, a:focus-visible {
 }
 
 
+/* Fixed text split around the character: left | gap for character | right.
+   Left half is right-aligned so it ends beside the character; right half
+   starts on the other side, so each row reads as one continuous line. */
+.split-row {
+  display: grid;
+  grid-template-columns: 1fr 340px 1fr; /* middle = room for the character */
+  align-items: start;
+}
+
+.split-left {
+  grid-column: 1;
+  text-align: right;
+}
+
+.split-right {
+  grid-column: 3;
+  text-align: left;
+}
+
 /* Scaled from JS in step with the video's zoom (see Hero.tsx) */
 .hero-text {
   transform-origin: 50% 50%;
@@ -209,6 +228,15 @@ button:focus-visible, a:focus-visible {
 @media (max-width: 900px) {
   .hero-top {
     min-height: 0;
+  }
+
+  .split-row {
+    display: block;
+  }
+
+  .split-left,
+  .split-right {
+    text-align: left;
   }
 
   .hero-video {

@@ -1,19 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { profileData } from '../data/profile';
+import { isSectionVisible, getSectionNumber } from '../config/sections';
 
 interface NavigationProps {
   activeSection: string;
 }
 
-const navSections = [
-  { id: 'intro', label: '01 Intro' },
-  { id: 'experience', label: '02 Experience' },
-  { id: 'capabilities', label: '03 Capabilities' },
-  { id: 'approach', label: '04 Approach' },
-  { id: 'applied-ai', label: '05 Applied AI' },
-  { id: 'projects', label: '06 Engineering Lab' },
-  { id: 'contact', label: '07 Finish Line' },
-];
+const navSections = (
+  [
+    { id: 'intro', title: 'Intro' },
+    { id: 'experience', title: 'Experience' },
+    { id: 'capabilities', title: 'Capabilities' },
+    { id: 'approach', title: 'Approach' },
+    { id: 'applied-ai', title: 'Applied AI' },
+    { id: 'projects', title: 'Engineering Lab' },
+    { id: 'contact', title: 'Finish Line' },
+  ] as const
+)
+  // hide links for sections turned off in src/config/sections.ts
+  .filter((sec) => isSectionVisible(sec.id))
+  // number by position among visible sections
+  .map((sec) => ({ id: sec.id, label: `${getSectionNumber(sec.id)} ${sec.title}` }));
 
 export const Navigation: React.FC<NavigationProps> = ({ activeSection }) => {
   const [scrolled, setScrolled] = useState(false);

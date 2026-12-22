@@ -1,5 +1,6 @@
 import React from 'react';
 import { appliedAiData } from '../data/appliedAi';
+import { getSectionNumber } from '../config/sections';
 
 export const AppliedAi: React.FC = () => {
   return (
@@ -12,7 +13,7 @@ export const AppliedAi: React.FC = () => {
       }}
     >
       <div className="section-label">
-        05 / Applied AI & Technical Exploration
+        {getSectionNumber('applied-ai')} / Applied AI & Technical Exploration
       </div>
 
       <h2

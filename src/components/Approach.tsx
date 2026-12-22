@@ -1,5 +1,6 @@
 import React from 'react';
 import { approachData } from '../data/approach';
+import { getSectionNumber } from '../config/sections';
 
 export const Approach: React.FC = () => {
   return (
@@ -12,7 +13,7 @@ export const Approach: React.FC = () => {
       }}
     >
       <div className="section-label">
-        04 / Engineering Approach & Production Troubleshooting
+        {getSectionNumber('approach')} / Engineering Approach & Production Troubleshooting
       </div>
 
       <h2

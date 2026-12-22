@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { profileData } from '../data/profile';
-import { SplitText } from './SplitText';
+import { getSectionNumber } from '../config/sections';
 import { FileText, ArrowDown, Mail, Linkedin, MapPin, GraduationCap } from 'lucide-react';
 
 // The clip is ~5s: framed head-to-thigh, slowly zooming in to head-to-waist.
@@ -61,13 +61,11 @@ export const Hero: React.FC = () => {
       <div className="hero-top">
         <div ref={textRef} className="hero-text">
         <div className="section-label">
-          01 / {profileData.heroHeadline}
+          {getSectionNumber('intro')} / {profileData.heroHeadline}
         </div>
 
-        {/* Every row reads left -> character -> right, then continues on the next row */}
-        <SplitText
-          as="h1"
-          text={profileData.heroTitle}
+        {/* Fixed split: each row reads left -> character -> right, then the next row */}
+        <h1
           style={{
             fontSize: 'clamp(1.9rem, 3.2vw, 2.8rem)',
             fontWeight: 600,
@@ -77,18 +75,33 @@ export const Hero: React.FC = () => {
             marginTop: 'var(--spacing-2)',
             marginBottom: 'var(--spacing-4)',
           }}
-        />
+        >
+          <span className="split-row">
+            <span className="split-left">I build software</span>{' '}
+            <span className="split-right">systems that work</span>
+          </span>
+          <span className="split-row">
+            <span className="split-left">beyond the</span>{' '}
+            <span className="split-right">happy path.</span>
+          </span>
+        </h1>
 
-        <SplitText
-          as="p"
-          text={profileData.heroDescription}
+        <p
+          className="split-row"
           style={{
             fontSize: 'clamp(1rem, 1.5vw, 1.12rem)',
             lineHeight: 1.7,
             color: 'var(--text-secondary)',
             margin: 0,
           }}
-        />
+        >
+          <span className="split-left">
+            I design and build frontend experiences, backend services, and data-intensive applications.
+          </span>{' '}
+          <span className="split-right">
+            My work spans system design, enterprise architecture, database engineering, and production troubleshooting.
+          </span>
+        </p>
         </div>
 
         {/* Character sits on top of the section, centered over the gap in the text */}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { experienceData } from '../data/experience';
 import { Calendar, MapPin } from 'lucide-react';
+import { getSectionNumber } from '../config/sections';
 
 export const Experience: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const Experience: React.FC = () => {
       }}
     >
       <div className="section-label">
-        02 / Professional Experience
+        {getSectionNumber('experience')} / Professional Experience
       </div>
 
       <h2

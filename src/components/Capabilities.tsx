@@ -1,5 +1,6 @@
 import React from 'react';
 import { skillsData } from '../data/skills';
+import { getSectionNumber } from '../config/sections';
 
 export const Capabilities: React.FC = () => {
   return (
@@ -12,7 +13,7 @@ export const Capabilities: React.FC = () => {
       }}
     >
       <div className="section-label">
-        03 / Engineering Capabilities
+        {getSectionNumber('capabilities')} / Engineering Capabilities
       </div>
 
       <h2
