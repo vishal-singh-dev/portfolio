@@ -3,8 +3,6 @@ export interface Profile {
   role: string;
   experienceYears: string;
   location: string;
-  email: string;
-  phone: string;
   linkedin: string;
   education: {
     degree: string;
@@ -24,8 +22,6 @@ export const profileData: Profile = {
   role: "Software Engineer",
   experienceYears: "4.5 Years",
   location: "Mumbai, Maharashtra, India",
-  email: "contact.vishalsingh.dev@gmail.com",
-  phone: "+91 8097143306",
   linkedin: "https://www.linkedin.com/in/vishalsingh3306/",
   education: {
     degree: "Bachelor of Engineering",

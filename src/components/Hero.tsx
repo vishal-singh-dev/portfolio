@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { profileData } from '../data/profile';
 import { getSectionNumber } from '../config/sections';
+import { openEmail } from '../utils/contact';
 import { FileText, ArrowDown, Mail, Linkedin, MapPin, GraduationCap } from 'lucide-react';
 
 // The clip is ~5s: framed head-to-thigh, slowly zooming in to head-to-waist.
@@ -58,11 +59,12 @@ export const Hero: React.FC = () => {
         borderBottom: '1px solid var(--border)',
       }}
     >
-      <div className="hero-top">
-        <div ref={textRef} className="hero-text">
-        <div className="section-label">
+      <div className="section-label">
           {getSectionNumber('intro')} / {profileData.heroHeadline}
         </div>
+      <div className="hero-top">
+        <div ref={textRef} className="hero-text">
+        
 
         {/* Fixed split: each row reads left -> character -> right, then the next row */}
         <h1
@@ -205,14 +207,15 @@ export const Hero: React.FC = () => {
             <span>LinkedIn</span>
           </a>
 
-          <a
-            href={`mailto:${profileData.email}`}
+          <button
+            type="button"
+            onClick={openEmail}
             className="subtle-tag"
-            style={{ padding: '8px 12px', gap: '6px' }}
+            style={{ padding: '8px 12px', gap: '6px', cursor: 'pointer' }}
           >
             <Mail size={13} />
             <span>Email</span>
-          </a>
+          </button>
         </div>
       </div>
     </section>

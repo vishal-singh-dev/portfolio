@@ -126,7 +126,7 @@ export const App: React.FC = () => {
                 color: 'var(--text-muted)',
               }}
             >
-              {profileData.location} · {profileData.email}
+              {profileData.location}
             </span>
 
             <button
