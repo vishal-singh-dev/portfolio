@@ -112,47 +112,6 @@ export const ContactFinish: React.FC = () => {
           <span>Download Resume</span>
         </a>
       </div>
-
-      {/* Direct Contact Metadata Table */}
-      <div
-        style={{
-          borderTop: '1px solid var(--border)',
-          borderBottom: '1px solid var(--border)',
-          padding: '16px 0',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '16px',
-          marginBottom: 'var(--spacing-10)',
-        }}
-      >
-        <div>
-          <span style={metaLabelStyle}>Email</span>
-          {revealedEmail ? (
-            <span style={metaValueStyle}>{revealedEmail}</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setRevealedEmail(getEmail())}
-              style={{
-                ...metaValueStyle,
-                background: 'transparent',
-                border: 'none',
-                padding: 0,
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                textUnderlineOffset: '3px',
-              }}
-            >
-              Click to reveal
-            </button>
-          )}
-        </div>
-
-        <div>
-          <span style={metaLabelStyle}>Location</span>
-          <span style={metaValueStyle}>{profileData.location}</span>
-        </div>
-      </div>
     </section>
   );
 };

@@ -321,41 +321,6 @@ export const Projects: React.FC = () => {
         })}
       </div>
 
-      {/* Engineering Lab Note */}
-      <div
-        style={{
-          marginTop: 'var(--spacing-6)',
-          padding: 'var(--spacing-4)',
-          border: '1px dashed var(--border)',
-          backgroundColor: 'transparent',
-          display: 'flex',
-          gap: '16px',
-          alignItems: 'flex-start',
-        }}
-      >
-        <Cpu size={22} color="var(--text-muted)" style={{ marginTop: '2px', flexShrink: 0 }} />
-        <div>
-          <h4
-            style={{
-              fontSize: '0.96rem',
-              fontWeight: 600,
-              color: 'var(--text-primary)',
-              marginBottom: '6px',
-            }}
-          >
-            {engineeringLabNote.title}
-          </h4>
-          <p
-            style={{
-              fontSize: '0.88rem',
-              color: 'var(--text-muted)',
-              lineHeight: 1.6,
-            }}
-          >
-            {engineeringLabNote.description}
-          </p>
-        </div>
-      </div>
     </section>
   );
 };
